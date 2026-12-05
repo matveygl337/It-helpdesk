@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Helpdesk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='script.js') }}" defer></script>
+</head>
+<body>
+<header><div class="head">
+  <div class="brand"><div class="logo">IT</div><div><strong>Helpdesk</strong><small>Служба технической поддержки</small></div></div>
+  {% if user %}<div id="identity"><span>{{ user.name }}</span><form action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf" value="{{ session.csrf }}"><button class="ghost">Выйти</button></form></div>{% endif %}
+</div></header>
+<main>
+  {% for category, message in get_flashed_messages(with_categories=true) %}<div id="notice" role="status" class="{{ category }}">{{ message }}</div>{% endfor %}
+  {% if error %}<div id="notice" class="error" role="alert">{{ error }}</div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

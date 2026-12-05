@@ -1,0 +1,17 @@
+<div id="counts" hidden data-new="{{ counts['Новая'] }}" data-work="{{ counts['В работе'] }}" data-done="{{ counts['Выполнена'] }}"></div>
+{% for row in rows %}
+<article class="ticket">
+  <div class="tickettop"><strong>№{{ '%03d'|format(row.id) }} · {{ row.category }}</strong><span class="tag {% if row.status == 'Выполнена' %}done{% elif row.status == 'В работе' %}work{% endif %}">{{ row.status }}</span></div>
+  <h3>{{ row.description }}</h3>
+  <p class="meta">{{ row.employee }} · Кабинет {{ row.room }} · {{ row.priority }} приоритет</p>
+  <p class="meta">Исполнитель: {{ row.assignee }} · Создана: {{ row.created_at }}</p>
+  {% if user.role == 'it' %}
+  <form class="actions" method="post" action="{{ url_for('update', number=row.id) }}">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <label>Статус<select name="status">{% for item in statuses %}<option {% if item == row.status %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+    <label>Исполнитель<select name="assignee">{% for item in assignees %}<option {% if item == row.assignee %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+    <button class="secondary">Сохранить</button>
+  </form>
+  {% endif %}
+</article>
+{% else %}<div class="empty">Заявки не найдены</div>{% endfor %}

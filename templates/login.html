@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="panel login">
+  <p class="eyebrow">Внутренний сервис</p><h1>Вход в систему</h1>
+  <p class="muted">Войдите под своей учётной записью.</p>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <label>Логин<input name="login" autocomplete="username" required></label>
+    <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="primary">Войти</button>
+  </form>
+  {% if demo %}<aside><b>Демонстрационные учётные записи</b><p>Сотрудник: <code>employee</code> / <code>Employee123!</code></p><p>IT: <code>it</code> / <code>Support123!</code></p><p>Второй сотрудник: <code>employee2</code> / <code>Employee234!</code></p></aside>{% endif %}
+</section>
+{% endblock %}

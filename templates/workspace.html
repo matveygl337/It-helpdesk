@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="intro"><div><p class="eyebrow">{% block role %}{% endblock %}</p><h1>{% block title %}{% endblock %}</h1><p class="muted">{% block description %}{% endblock %}</p></div><div class="sync"><span class="dot"></span><span id="syncText">Подключено</span></div></div>
+<div class="stats">
+  <div class="panel"><small>Новые</small><strong id="newCount">{{ counts['Новая'] }}</strong></div>
+  <div class="panel"><small>В работе</small><strong id="workCount">{{ counts['В работе'] }}</strong></div>
+  <div class="panel"><small>Выполнены</small><strong id="doneCount">{{ counts['Выполнена'] }}</strong></div>
+</div>
+<div class="panel"><h2>Новая заявка</h2><p class="muted">Заявка появится в журнале IT-специалиста автоматически.</p>
+  <form id="requestForm" method="post" action="{{ url_for('create') }}">
+    <input type="hidden" name="csrf" value="{{ session.csrf }}">
+    <div class="fields">
+      <label>Кабинет<input name="room" maxlength="30" placeholder="205" required></label>
+      <label>Категория<select name="category">{% for item in categories %}<option>{{ item }}</option>{% endfor %}</select></label>
+      <label>Приоритет<select name="priority">{% for item in priorities %}<option {% if item == 'Средний' %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+    </div>
+    <label>Описание проблемы<textarea name="description" maxlength="2000" placeholder="Например: принтер не печатает документы" required rows="3"></textarea></label>
+    <button class="primary">Создать заявку</button>
+  </form>
+</div>
+<div class="panel journal">
+  <div class="journalhead"><div><h2>{% block journal_title %}{% endblock %}</h2><p class="muted">{% block journal_description %}{% endblock %}</p></div><button id="refresh" type="button" class="secondary">Обновить</button></div>
+  <form method="get" class="fields filters" action="{{ url_for('index') }}">
+    <label>Поиск<input name="q" value="{{ query }}" placeholder="Номер, кабинет, проблема…"></label>
+    <label>Статус<select name="status"><option>Все</option>{% for item in statuses %}<option {% if item == status %}selected{% endif %}>{{ item }}</option>{% endfor %}</select></label>
+    <button class="secondary">Найти</button>
+  </form>
+  <div id="requests">{% include 'journal.html' %}</div>
+</div>
+<p class="foot">Внутренняя система технической поддержки.</p>
+{% endblock %}

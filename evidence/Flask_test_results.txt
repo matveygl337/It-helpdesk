@@ -1,0 +1,32 @@
+test_assignee_required (test_service.ServiceTests.test_assignee_required) ... ok
+test_delivery (test_service.ServiceTests.test_delivery) ... ok
+test_employee_cannot_change (test_service.ServiceTests.test_employee_cannot_change) ... ok
+test_invalid_assignee (test_service.ServiceTests.test_invalid_assignee) ... ok
+test_invalid_category (test_service.ServiceTests.test_invalid_category) ... ok
+test_invalid_priority (test_service.ServiceTests.test_invalid_priority) ... ok
+test_invalid_status (test_service.ServiceTests.test_invalid_status) ... ok
+test_length (test_service.ServiceTests.test_length) ... ok
+test_not_found (test_service.ServiceTests.test_not_found) ... ok
+test_ownership (test_service.ServiceTests.test_ownership) ... ok
+test_persistence (test_service.ServiceTests.test_persistence) ... ok
+test_required_fields (test_service.ServiceTests.test_required_fields) ... ok
+test_search_filter_counts (test_service.ServiceTests.test_search_filter_counts) ... ok
+test_spoof_owner (test_service.ServiceTests.test_spoof_owner) ... ok
+test_sql_input (test_service.ServiceTests.test_sql_input) ... ok
+test_status_roundtrip (test_service.ServiceTests.test_status_roundtrip) ... ok
+test_unique_numbers (test_service.ServiceTests.test_unique_numbers) ... ok
+test_anonymous (test_web.WebTests.test_anonymous) ... ok
+test_csrf (test_web.WebTests.test_csrf) ... ok
+test_delivery_and_roles (test_web.WebTests.test_delivery_and_roles) ... ok
+test_escaping (test_web.WebTests.test_escaping) ... ok
+test_invalid_input (test_web.WebTests.test_invalid_input) ... ok
+test_logout (test_web.WebTests.test_logout) ... ok
+test_missing (test_web.WebTests.test_missing) ... ok
+test_search (test_web.WebTests.test_search) ... ok
+test_status (test_web.WebTests.test_status) ... ok
+test_wrong_password (test_web.WebTests.test_wrong_password) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 6.265s
+
+OK
